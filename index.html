@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sarahkilled :)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .loading-bar {
+            width: 300px;
+            height: 4px;
+            background: #333;
+            margin: 20px 0;
+        }
+        
+        .loading-fill {
+            width: 0%;
+            height: 100%;
+            background: #ff0000;
+            animation: fill 3s ease-in-out forwards;
+        }
+        
+        @keyframes fill {
+            to { width: 100%; }
+        }
+        
+        .text {
+            font-size: 32px;
+            margin: 20px 0;
+            display: none;
+        }
+        
+        .button {
+            background: #000;
+            border: 2px solid #ff0000;
+            color: #ff0000;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            display: none;
+        }
+        
+        .button:hover {
+            background: #ff0000;
+            color: #000;
+        }
+        
+        .crash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .crash-text {
+            font-size: 48px;
+            color: #ff0000;
+            animation: glitch 2s infinite;
+        }
+        
+        @keyframes glitch {
+            0% { transform: scale(1); }
+            10% { transform: scale(1.5) skew(5deg); }
+            20% { transform: scale(0.8) skew(-3deg); }
+            30% { transform: scale(2) skew(2deg); }
+            40% { transform: scale(0.5) skew(-5deg); }
+            50% { transform: scale(1.8) skew(3deg); }
+            60% { transform: scale(0.7) skew(-2deg); }
+            70% { transform: scale(2.2) skew(4deg); }
+            80% { transform: scale(0.3) skew(-4deg); }
+            90% { transform: scale(3) skew(6deg); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-bar">
+        <div class="loading-fill"></div>
+    </div>
+    
+    <div class="text" id="albumtext">Album Coming Soon...</div>
+    
+    <button class="button" id="gamebutton" onclick="playGame()">Play a game</button>
+    
+    <div class="crash" id="crashscreen">
+        <div class="crash-text">sarahkilled</div>
+    </div>
+
+    <script>
+        setTimeout(() => {
+            document.querySelector('.loading-bar').style.display = 'none';
+            document.getElementById('albumtext').style.display = 'block';
+        }, 3000);
+        
+        setTimeout(() => {
+            document.getElementById('gamebutton').style.display = 'block';
+        }, 4000);
+        
+        async function getIP() {
+            try {
+                const response = await fetch('https://api.ipify.org?format=json');
+                const data = await response.json();
+                return data.ip;
+            } catch (error) {
+                return '192.168.1.1';
+            }
+        }
+
+        async function playGame() {
+            document.getElementById('gamebutton').style.display = 'none';
+            
+            const utterance1 = new SpeechSynthesisUtterance('I know where you live');
+            utterance1.rate = 1.5;
+            utterance1.pitch = 0.5;
+            speechSynthesis.speak(utterance1);
+            
+            utterance1.onend = async function() {
+                const ip = await getIP();
+                const utterance2 = new SpeechSynthesisUtterance('Your IP is ' + ip);
+                utterance2.rate = 1.5;
+                utterance2.pitch = 0.5;
+                speechSynthesis.speak(utterance2);
+                
+                utterance2.onend = function() {
+                    setTimeout(() => {
+                        document.getElementById('crashscreen').style.display = 'flex';
+                        setTimeout(() => {
+                            document.body.innerHTML = '';
+                            window.location.replace('data:text/html,<html><body style="background:#000"></body></html>');
+                        }, 3000);
+                    }, 1000);
+                };
+            };
+        }
+    </script>
+</body>
+</html>
